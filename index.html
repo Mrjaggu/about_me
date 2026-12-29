@@ -401,6 +401,45 @@ footer .fine{margin-top:40px;font:400 12px var(--mono);color:var(--faint)}
   section{padding-top:64px}
 }
 @media (max-width:480px){ .wrap{padding:0 16px} .stat b{font-size:34px} }
+
+/* hero: one call through the platform */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px;align-items:center;padding:52px 0 48px}
+.hero h1{font-size:clamp(50px,6.4vw,74px);margin:14px 0 20px}
+.hero .lede{font-size:clamp(20px,2.1vw,24px)}
+.hero .meta{margin-top:22px;flex-direction:column;gap:4px}
+.hero .cta{margin-top:28px}
+.call{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px 20px 16px}
+.call-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.call-top strong{text-wrap:balance;font:400 21px/1.2 var(--serif)}
+.wavebar{display:flex;align-items:center;gap:3px;height:58px;margin:14px 0 12px}
+.wavebar i{flex:1;min-width:0;border-radius:2px;background:var(--rule);transition:background .15s}
+.wavebar i.p{background:var(--accent)}
+.line{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.5;padding:3px 0}
+.line>span:first-child{color:var(--faint);font-size:13px;padding-top:2px}
+.line .w{opacity:.13;transition:opacity .25s}
+.line .w.s{opacity:1}
+.pii{position:relative;white-space:nowrap}
+.pii::after{content:attr(data-m);position:absolute;inset:1px -3px;border-radius:4px;background:var(--ink);color:var(--bg);font:500 12px/1 var(--sans);display:flex;align-items:center;justify-content:center;clip-path:inset(0 100% 0 0);transition:clip-path .45s ease}
+.pii.m::after{clip-path:inset(0)}
+.verdict{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.verdict div,.score,.coach{opacity:.13;transition:opacity .4s}
+.verdict div.s,.score.s,.coach.s{opacity:1}
+.verdict small,.score small{display:block;font-size:13px;color:var(--muted)}
+.verdict b{font:500 14.5px/1.35 var(--sans)}
+.score{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:end}
+.score b{min-width:62px;text-align:right;font:400 34px/1 var(--serif);font-variant-numeric:tabular-nums}
+.score b span{font-size:20px;color:var(--muted)}
+.ticks{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:7px}
+.ticks i{height:14px;border-radius:2px;background:var(--rule);transition:background .2s}
+.ticks i.ok{background:var(--ink)}
+.ticks i.no{background:var(--accent)}
+.coach{margin-top:12px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.coach b{color:var(--ink);font-weight:500}
+.call-note{margin-top:12px;font-size:13px;color:var(--faint)}
+.call .tbtn{min-height:32px;padding:4px 14px;font:500 13px var(--sans);letter-spacing:0}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:30px;padding:36px 0 36px}.hero h1{margin:10px 0 14px}.hero .meta{display:none}.hero .cta{margin-top:20px}}
+@media (max-width:480px){.call{padding:16px 14px 14px}.line{grid-template-columns:minmax(0,1fr);gap:0;padding:4px 0}.verdict{gap:10px}}
+@media (prefers-reduced-motion:reduce){.call *,.call *::after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -424,6 +463,7 @@ footer .fine{margin-top:40px;font:400 12px var(--mono);color:var(--faint)}
 
   <!-- HERO -->
   <div class="hero">
+    <div>
     <div class="eyebrow">AI &amp; GenAI Engineering · Mumbai</div>
     <h1>Ajay Jangid</h1>
     <p class="lede">I architect production AI for banking — voice analytics, retrieval and agents that have to hold <em>99.9% uptime</em>, run on self-hosted GPUs inside an air-gapped network, and stand up to an auditor.</p>
@@ -436,6 +476,21 @@ footer .fine{margin-top:40px;font:400 12px var(--mono);color:var(--faint)}
       <a class="btn primary" href="#systems">See what I'm building</a>
       <a class="btn" href="Resume.pdf">Résumé (PDF)</a>
       <a class="btn" href="https://www.linkedin.com/in/ajayjangid21/">LinkedIn</a>
+    </div>
+    </div>
+    <div class="call" id="call">
+      <div class="call-top"><strong>One call, through the platform</strong><button class="tbtn" id="callBtn" type="button" hidden>Pause</button></div>
+      <div class="wavebar" aria-hidden="true"><i class="p" style="height:18%"></i><i class="p" style="height:31%"></i><i class="p" style="height:31%"></i><i class="p" style="height:36%"></i><i class="p" style="height:47%"></i><i class="p" style="height:95%"></i><i class="p" style="height:81%"></i><i class="p" style="height:19%"></i><i class="p" style="height:62%"></i><i class="p" style="height:48%"></i><i class="p" style="height:18%"></i><i class="p" style="height:31%"></i><i class="p" style="height:71%"></i><i class="p" style="height:74%"></i><i class="p" style="height:21%"></i><i class="p" style="height:82%"></i><i class="p" style="height:82%"></i><i class="p" style="height:35%"></i><i class="p" style="height:25%"></i><i class="p" style="height:32%"></i><i class="p" style="height:50%"></i><i class="p" style="height:21%"></i><i class="p" style="height:82%"></i><i class="p" style="height:97%"></i><i class="p" style="height:46%"></i><i class="p" style="height:45%"></i><i class="p" style="height:48%"></i><i class="p" style="height:18%"></i><i class="p" style="height:19%"></i><i class="p" style="height:34%"></i><i class="p" style="height:43%"></i><i class="p" style="height:48%"></i><i class="p" style="height:58%"></i><i class="p" style="height:83%"></i><i class="p" style="height:50%"></i><i class="p" style="height:19%"></i><i class="p" style="height:30%"></i><i class="p" style="height:59%"></i><i class="p" style="height:41%"></i><i class="p" style="height:59%"></i><i class="p" style="height:99%"></i><i class="p" style="height:71%"></i><i class="p" style="height:24%"></i><i class="p" style="height:43%"></i><i class="p" style="height:18%"></i><i class="p" style="height:28%"></i><i class="p" style="height:47%"></i><i class="p" style="height:91%"></i><i class="p" style="height:76%"></i><i class="p" style="height:27%"></i><i class="p" style="height:74%"></i><i class="p" style="height:58%"></i><i class="p" style="height:23%"></i><i class="p" style="height:26%"></i><i class="p" style="height:61%"></i><i class="p" style="height:64%"></i><i class="p" style="height:29%"></i><i class="p" style="height:88%"></i><i class="p" style="height:86%"></i><i class="p" style="height:35%"></i></div>
+      <div class="line"><span>Customer</span><span lang="hi-Latn"><span class="w s">Hello,</span> <span class="w s">mera</span> <span class="w s">card</span> <span class="w s">kho</span> <span class="w s">gaya</span> <span class="w s">hai.</span> <span class="w s">My</span> <span class="w s">name</span> <span class="w s">is</span> <span class="w s"><span class="pii m" data-m="Name">Priya Sharma</span></span></span></div>
+      <div class="line"><span>Agent</span><span lang="hi-Latn"><span class="w s">Main</span> <span class="w s">abhi</span> <span class="w s">block</span> <span class="w s">kar</span> <span class="w s">deta</span> <span class="w s">hoon,</span> <span class="w s">ma'am.</span> <span class="w s">Naya</span> <span class="w s">card</span> <span class="w s">aapke</span> <span class="w s">registered</span> <span class="w s">address</span> <span class="w s">par</span> <span class="w s">aayega.</span></span></div>
+      <div class="verdict">
+        <div class="s"><small>Intent</small><b>Lost card, block it</b></div>
+        <div class="s"><small>Sentiment</small><b>Worried, then calm</b></div>
+        <div class="s"><small>Compliance</small><b>Identity check missed</b></div>
+      </div>
+      <div class="score s"><div><small>Quality, 20 checks</small><div class="ticks" aria-hidden="true"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="no"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="no"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div><b><i id="callN" style="font-style:normal">18</i><span>/20</span></b></div>
+      <p class="coach s"><b>Coach the agent:</b> verify identity before blocking, and confirm the address.</p>
+      <p class="call-note">Simplified example with a made-up call.</p>
     </div>
   </div>
 
@@ -1475,6 +1530,36 @@ footer .fine{margin-top:40px;font:400 12px var(--mono);color:var(--faint)}
     });
   });
 })();
+</script>
+<script>
+{
+  const c=document.getElementById('call'),btn=document.getElementById('callBtn');
+  const $=q=>[...c.querySelectorAll(q)];
+  const bars=$('.wavebar i'),ws=$('.w'),pii=$('.pii'),vs=$('.verdict div'),sc=c.querySelector('.score'),tk=$('.ticks i'),co=c.querySelector('.coach'),n=document.getElementById('callN');
+  const good=tk.map(t=>t.classList.contains('ok'));
+  const TALK=6200,V=6900,Q=8600,C=11000,END=16500;
+  // the finished state is in the HTML, so no script or reduced motion still shows everything
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let t=0,last=0,on=true,seen=true;
+    const piiAt=ws.indexOf(pii[0].closest('.w'))/ws.length*TALK+700;
+    const draw=()=>{
+      const p=t/TALK;
+      bars.forEach((b,i)=>b.classList.toggle('p',i/bars.length<p));
+      ws.forEach((w,i)=>w.classList.toggle('s',i/ws.length<p));
+      pii[0].classList.toggle('m',t>piiAt);
+      vs.forEach((v,i)=>v.classList.toggle('s',t>V+i*450));
+      sc.classList.toggle('s',t>Q);
+      const k=Math.max(0,Math.min(20,Math.floor((t-Q)/95)));let s=0;
+      tk.forEach((e,i)=>{const d=i<k;e.className=d?(good[i]?'ok':'no'):'';if(d&&good[i])s++});
+      n.textContent=s;co.classList.toggle('s',t>C);
+    };
+    const step=now=>{const d=Math.min(now-last,60);last=now;if(on&&seen){t=(t+d)%END;draw()}requestAnimationFrame(step)};
+    btn.hidden=false;
+    btn.onclick=()=>{on=!on;btn.textContent=on?'Pause':'Play'};
+    const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(c);
+    draw();requestAnimationFrame(x=>{last=x;requestAnimationFrame(step)});
+  }
+}
 </script>
 </body>
 </html>
